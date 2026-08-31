@@ -1,3 +1,4 @@
+
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -13,7 +14,6 @@ type Result = {
   platform?: string;
   message: string;
   downloadAvailable?: boolean;
-
   url?: string;
 
   data?: {
@@ -55,12 +55,37 @@ const platformInfo: Record<
   string,
   {
     letter: string;
+    description: string;
+    details: string;
   }
 > = {
-  TikTok: { letter: "T" },
-  Instagram: { letter: "I" },
-  Facebook: { letter: "F" },
-  YouTube: { letter: "Y" },
+  TikTok: {
+    letter: "T",
+    description: "Process public TikTok video URLs.",
+    details:
+      "Paste a public TikTok video URL into the tool and check whether the media provider can retrieve the available video.",
+  },
+
+  Instagram: {
+    letter: "I",
+    description: "Process supported public Instagram videos.",
+    details:
+      "Use a public Instagram video URL. Private, restricted, or inaccessible content is not supported.",
+  },
+
+  Facebook: {
+    letter: "F",
+    description: "Process supported public Facebook videos.",
+    details:
+      "Submit a public Facebook video URL and receive available media information when the source can be accessed.",
+  },
+
+  YouTube: {
+    letter: "Y",
+    description: "Process supported public YouTube videos.",
+    details:
+      "Public YouTube URLs can be analyzed for available video information and supported formats.",
+  },
 };
 
 function formatDuration(duration?: string | number) {
@@ -227,12 +252,13 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      {/* Navbar */}
-      <nav className="border-b border-white/10">
+      {/* NAVBAR */}
+
+      <nav className="border-b border-white/10 bg-slate-950/90">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
           <a
             href="/"
-            className="text-2xl font-black"
+            className="text-2xl font-black tracking-tight"
           >
             Tumrani
             <span className="text-indigo-400">
@@ -240,24 +266,31 @@ export default function Home() {
             </span>
           </a>
 
-          <div className="hidden gap-7 text-sm text-slate-300 md:flex">
+          <div className="hidden items-center gap-7 text-sm text-slate-300 md:flex">
             <a
               href="#how"
-              className="hover:text-white"
+              className="transition hover:text-white"
             >
-              How it works
+              How It Works
             </a>
 
             <a
               href="#platforms"
-              className="hover:text-white"
+              className="transition hover:text-white"
             >
               Platforms
             </a>
 
             <a
+              href="#guide"
+              className="transition hover:text-white"
+            >
+              Guide
+            </a>
+
+            <a
               href="#faq"
-              className="hover:text-white"
+              className="transition hover:text-white"
             >
               FAQ
             </a>
@@ -265,31 +298,37 @@ export default function Home() {
         </div>
       </nav>
 
-      {/* Hero */}
+      {/* HERO */}
+
       <section className="relative overflow-hidden px-5 py-24 md:py-32">
-        <div className="pointer-events-none absolute left-1/2 top-10 h-72 w-72 -translate-x-1/2 rounded-full bg-indigo-600/20 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full bg-indigo-600/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-5xl text-center">
-          <div className="mb-6 inline-flex rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-2 text-sm font-semibold text-indigo-300">
-            Fast • Simple • Free
+          <div className="mb-7 inline-flex rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-2 text-sm font-semibold text-indigo-300">
+            Public content • Simple processing • Easy to use
           </div>
 
           <h1 className="text-5xl font-black tracking-tight md:text-7xl">
-            Download Social
+            Social Video
             <span className="block text-indigo-400">
-              Videos Easily
+              Downloader
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-            Paste a supported public video URL and
-            process it instantly.
+          <p className="mx-auto mt-7 max-w-3xl text-lg leading-8 text-slate-400 md:text-xl">
+            TumraniVid is a simple web utility for
+            processing supported public video URLs
+            from popular social platforms. Paste a
+            URL, let the service analyze the available
+            media, and choose an available download
+            option.
           </p>
 
-          {/* Search */}
+          {/* SEARCH */}
+
           <form
             onSubmit={handleSubmit}
-            className="mx-auto mt-10 flex max-w-3xl flex-col gap-3 rounded-3xl border border-white/10 bg-white/5 p-3 shadow-2xl backdrop-blur md:flex-row"
+            className="mx-auto mt-10 flex max-w-4xl flex-col gap-3 rounded-3xl border border-white/10 bg-white/5 p-3 shadow-2xl backdrop-blur md:flex-row"
           >
             <input
               type="url"
@@ -298,7 +337,8 @@ export default function Home() {
               onChange={(e) =>
                 setUrl(e.target.value)
               }
-              placeholder="Paste your video URL here..."
+              placeholder="Paste a public video URL..."
+              aria-label="Video URL"
               className="h-16 flex-1 rounded-2xl border border-white/10 bg-white/10 px-5 text-white outline-none placeholder:text-slate-500 focus:border-indigo-400"
             />
 
@@ -313,12 +353,18 @@ export default function Home() {
             </button>
           </form>
 
-          {/* Result */}
+          <p className="mt-4 text-sm text-slate-500">
+            Only use content you own or have permission
+            to process. Private and restricted content
+            is not supported.
+          </p>
+
+          {/* RESULT */}
+
           {result && (
-            <div className="mx-auto mt-8 max-w-3xl text-left">
+            <div className="mx-auto mt-8 max-w-4xl text-left">
               {result.success ? (
                 <div className="overflow-hidden rounded-3xl border border-indigo-400/20 bg-white/5">
-                  {/* Header */}
                   <div className="flex items-center gap-4 border-b border-white/10 p-6">
                     <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-indigo-500/10 text-xl font-black text-indigo-400">
                       {platform?.letter || "V"}
@@ -326,7 +372,7 @@ export default function Home() {
 
                     <div>
                       <p className="text-xs font-bold uppercase tracking-widest text-indigo-400">
-                        Video Ready
+                        Processing Complete
                       </p>
 
                       <h2 className="mt-1 text-xl font-bold">
@@ -335,17 +381,16 @@ export default function Home() {
                     </div>
                   </div>
 
-                  {/* YouTube */}
+                  {/* YOUTUBE */}
+
                   {isYouTube ? (
                     <div className="p-6">
                       {result.data?.thumbnail && (
                         <img
-                          src={
-                            result.data.thumbnail
-                          }
+                          src={result.data.thumbnail}
                           alt={
                             result.data.title ||
-                            "YouTube video thumbnail"
+                            "Video thumbnail"
                           }
                           className="mx-auto w-full rounded-2xl bg-black object-cover"
                         />
@@ -375,68 +420,75 @@ export default function Home() {
                         </div>
                       )}
 
-                      {/* Video qualities */}
                       <div className="mt-8">
                         <h3 className="text-lg font-bold">
-                          Download Video
+                          Available Video Formats
                         </h3>
 
-                        <p className="mt-1 text-sm text-slate-500">
-                          Choose your preferred quality.
+                        <p className="mt-1 text-sm leading-6 text-slate-500">
+                          Available formats depend on
+                          the source video and media
+                          provider.
                         </p>
 
-                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                          {videoFormats.map(
-                            (format, index) => {
-                              const isDownloading =
-                                downloadingFormat ===
-                                format.format;
+                        {videoFormats.length > 0 ? (
+                          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                            {videoFormats.map(
+                              (format, index) => {
+                                const isDownloading =
+                                  downloadingFormat ===
+                                  format.format;
 
-                              return (
-                                <button
-                                  key={`${format.format}-${index}`}
-                                  type="button"
-                                  disabled={
-                                    downloadingFormat !==
+                                return (
+                                  <button
+                                    key={`${format.format}-${index}`}
+                                    type="button"
+                                    disabled={
+                                      downloadingFormat !==
                                       null
-                                  }
-                                  onClick={() =>
-                                    handleYouTubeDownload(
-                                      format.format
-                                    )
-                                  }
-                                  className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/20 p-4 text-left transition hover:border-indigo-400/50 hover:bg-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60"
-                                >
-                                  <div>
-                                    <p className="font-bold">
-                                      {format.format}
-                                    </p>
+                                    }
+                                    onClick={() =>
+                                      handleYouTubeDownload(
+                                        format.format
+                                      )
+                                    }
+                                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-black/20 p-4 text-left transition hover:border-indigo-400/50 hover:bg-indigo-500/10 disabled:cursor-not-allowed disabled:opacity-60"
+                                  >
+                                    <div>
+                                      <p className="font-bold">
+                                        {format.format}
+                                      </p>
 
-                                    <p className="mt-1 text-xs text-slate-500">
-                                      {formatFileSize(
-                                        format.filesize
-                                      )}
-                                    </p>
-                                  </div>
+                                      <p className="mt-1 text-xs text-slate-500">
+                                        {formatFileSize(
+                                          format.filesize
+                                        )}
+                                      </p>
+                                    </div>
 
-                                  <span className="rounded-lg bg-indigo-500 px-3 py-2 text-xs font-bold text-white">
-                                    {isDownloading
-                                      ? "Preparing..."
-                                      : "Download"}
-                                  </span>
-                                </button>
-                              );
-                            }
-                          )}
-                        </div>
+                                    <span className="rounded-lg bg-indigo-500 px-3 py-2 text-xs font-bold">
+                                      {isDownloading
+                                        ? "Preparing..."
+                                        : "Download"}
+                                    </span>
+                                  </button>
+                                );
+                              }
+                            )}
+                          </div>
+                        ) : (
+                          <div className="mt-4 rounded-2xl border border-white/10 bg-black/20 p-5 text-sm text-slate-400">
+                            No downloadable video
+                            formats were returned for
+                            this URL.
+                          </div>
+                        )}
                       </div>
 
-                      {/* Audio */}
-                      {audioFormats.length >
-                        0 && (
+                      {audioFormats.length > 0 && (
                         <div className="mt-8">
                           <h3 className="text-lg font-bold">
-                            Audio
+                            Available Audio
                           </h3>
 
                           <div className="mt-4">
@@ -452,7 +504,7 @@ export default function Home() {
                                     type="button"
                                     disabled={
                                       downloadingFormat !==
-                                        null
+                                      null
                                     }
                                     onClick={() =>
                                       handleYouTubeDownload(
@@ -486,7 +538,6 @@ export default function Home() {
                         </div>
                       )}
 
-                      {/* Download status */}
                       {downloadResult && (
                         <div
                           className={`mt-6 rounded-2xl border p-4 ${
@@ -510,8 +561,8 @@ export default function Home() {
                               ?.filename && (
                               <p className="mt-2 text-xs text-slate-500">
                                 {
-                                  downloadResult
-                                    .data.filename
+                                  downloadResult.data
+                                    .filename
                                 }
                               </p>
                             )}
@@ -519,10 +570,10 @@ export default function Home() {
                       )}
                     </div>
                   ) : (
-                    /* Instagram / TikTok / Facebook */
+                    /* OTHER PLATFORMS */
+
                     <div className="p-6">
-                      {result.data
-                        ?.download_url ? (
+                      {result.data?.download_url ? (
                         <>
                           <video
                             controls
@@ -533,8 +584,7 @@ export default function Home() {
                             }
                             className="mx-auto max-h-[600px] w-full rounded-2xl bg-black"
                             src={
-                              result.data
-                                .download_url
+                              result.data.download_url
                             }
                           />
 
@@ -542,32 +592,28 @@ export default function Home() {
                             <div className="flex flex-wrap gap-4 text-sm text-slate-400">
                               {result.data.width &&
                                 result.data.height && (
-                                <span>
-                                  Resolution:{" "}
-                                  {
-                                    result.data
-                                      .width
-                                  }
-                                  ×
-                                  {
-                                    result.data
-                                      .height
-                                  }
-                                </span>
-                              )}
+                                  <span>
+                                    Resolution:{" "}
+                                    {
+                                      result.data
+                                        .width
+                                    }
+                                    ×
+                                    {
+                                      result.data
+                                        .height
+                                    }
+                                  </span>
+                                )}
 
                               {result.data.type && (
                                 <span>
                                   Type:{" "}
-                                  {
-                                    result.data
-                                      .type
-                                  }
+                                  {result.data.type}
                                 </span>
                               )}
 
-                              {result.data
-                                .duration && (
+                              {result.data.duration && (
                                 <span>
                                   Duration:{" "}
                                   {formatDuration(
@@ -581,8 +627,7 @@ export default function Home() {
 
                           <a
                             href={`/api/download?url=${encodeURIComponent(
-                              result.data
-                                .download_url
+                              result.data.download_url
                             )}`}
                             className="mt-5 flex h-14 w-full items-center justify-center rounded-2xl bg-indigo-500 font-bold transition hover:bg-indigo-400"
                           >
@@ -591,20 +636,20 @@ export default function Home() {
 
                           {result.data.caption && (
                             <p className="mt-5 text-sm leading-6 text-slate-400">
-                              {
-                                result.data
-                                  .caption
-                              }
+                              {result.data.caption}
                             </p>
                           )}
                         </>
                       ) : (
                         <div className="rounded-2xl border border-yellow-400/10 bg-yellow-500/5 p-5">
-                          <p className="text-sm text-slate-400">
-                            The video was processed,
-                            but a downloadable media
-                            URL was not returned by
-                            the provider.
+                          <p className="text-sm leading-6 text-slate-400">
+                            The URL was processed, but a
+                            downloadable media URL was not
+                            returned by the provider.
+                            This can happen when the source
+                            is unavailable, restricted, or
+                            does not expose downloadable
+                            media.
                           </p>
                         </div>
                       )}
@@ -614,7 +659,7 @@ export default function Home() {
               ) : (
                 <div className="rounded-3xl border border-red-400/20 bg-red-500/5 p-6">
                   <h2 className="font-bold text-red-200">
-                    Unable to process URL
+                    Unable to Process URL
                   </h2>
 
                   <p className="mt-2 text-sm leading-6 text-slate-400">
@@ -624,17 +669,68 @@ export default function Home() {
               )}
             </div>
           )}
-
-          <p className="mt-5 text-xs text-slate-500">
-            Public and authorized content only.
-          </p>
         </div>
       </section>
 
-      {/* Platforms */}
+      {/* INTRODUCTION */}
+
+      <section
+        id="guide"
+        className="border-y border-white/10 bg-white/[0.02] px-5 py-24"
+      >
+        <div className="mx-auto max-w-5xl">
+          <p className="text-sm font-bold uppercase tracking-widest text-indigo-400">
+            About TumraniVid
+          </p>
+
+          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+            A straightforward tool for public video URLs
+          </h2>
+
+          <div className="mt-8 space-y-5 text-base leading-8 text-slate-400">
+            <p>
+              TumraniVid is designed to make the process
+              of checking supported public video URLs
+              simple. Instead of navigating through
+              multiple complicated steps, visitors can
+              paste a supported URL into one interface
+              and see whether available media information
+              can be retrieved.
+            </p>
+
+            <p>
+              The service currently recognizes URLs from
+              TikTok, Instagram, Facebook, and YouTube.
+              Depending on the source, the returned
+              information may include a title, creator,
+              thumbnail, duration, resolution, media type,
+              or available formats.
+            </p>
+
+            <p>
+              Availability is determined by the source and
+              the authorized media provider used by the
+              service. A URL being recognized does not
+              guarantee that a downloadable file will be
+              available.
+            </p>
+
+            <p>
+              TumraniVid is intended for public and
+              authorized content. Users are responsible
+              for making sure that they have the necessary
+              rights or permission to process and download
+              any media they submit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* PLATFORMS */}
+
       <section
         id="platforms"
-        className="border-y border-white/10 bg-white/[0.02] px-5 py-20"
+        className="px-5 py-24"
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -643,16 +739,23 @@ export default function Home() {
             </p>
 
             <h2 className="mt-3 text-3xl font-black md:text-4xl">
-              One simple tool
+              Supported social video sources
             </h2>
+
+            <p className="mx-auto mt-5 max-w-2xl leading-7 text-slate-400">
+              Each platform has different availability
+              and access rules. TumraniVid only processes
+              content that can be accessed through the
+              supported provider.
+            </p>
           </div>
 
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {Object.entries(platformInfo).map(
               ([name, info]) => (
-                <div
+                <article
                   key={name}
-                  className="rounded-2xl border border-white/10 bg-white/5 p-7 transition hover:-translate-y-1 hover:border-indigo-400/40"
+                  className="rounded-3xl border border-white/10 bg-white/5 p-7 transition hover:-translate-y-1 hover:border-indigo-400/40"
                 >
                   <div className="grid h-14 w-14 place-items-center rounded-2xl bg-indigo-500/10 text-xl font-black text-indigo-400">
                     {info.letter}
@@ -662,24 +765,29 @@ export default function Home() {
                     {name}
                   </h3>
 
-                  <p className="mt-2 text-sm leading-6 text-slate-400">
-                    Process supported public URLs.
+                  <p className="mt-3 text-sm leading-6 text-slate-400">
+                    {info.description}
                   </p>
-                </div>
+
+                  <p className="mt-4 border-t border-white/10 pt-4 text-sm leading-6 text-slate-500">
+                    {info.details}
+                  </p>
+                </article>
               )
             )}
           </div>
         </div>
       </section>
 
-      {/* How it works */}
+      {/* HOW IT WORKS */}
+
       <section
         id="how"
-        className="px-5 py-24"
+        className="border-y border-white/10 bg-white/[0.02] px-5 py-24"
       >
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-bold uppercase tracking-widest text-indigo-400">
-            How it works
+            How It Works
           </p>
 
           <h2 className="mt-3 text-4xl font-black">
@@ -688,46 +796,96 @@ export default function Home() {
 
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              [
-                "01",
-                "Paste URL",
-                "Paste a public video URL.",
-              ],
-              [
-                "02",
-                "Process",
-                "TumraniVid processes the URL.",
-              ],
-              [
-                "03",
-                "Download",
-                "Choose your preferred quality and download.",
-              ],
-            ].map(
-              ([number, title, description]) => (
-                <div
-                  key={number}
-                  className="rounded-3xl border border-white/10 bg-white/5 p-8"
-                >
-                  <span className="text-sm font-black text-indigo-400">
-                    {number}
-                  </span>
+              {
+                number: "01",
+                title: "Paste a URL",
+                description:
+                  "Copy the URL of a supported public video and paste it into the TumraniVid input field.",
+              },
+              {
+                number: "02",
+                title: "Process the URL",
+                description:
+                  "TumraniVid validates the URL and sends it to the configured media provider to check available information.",
+              },
+              {
+                number: "03",
+                title: "Review the result",
+                description:
+                  "If supported media is available, review the returned information and select an available format.",
+              },
+            ].map((step) => (
+              <article
+                key={step.number}
+                className="rounded-3xl border border-white/10 bg-white/5 p-8"
+              >
+                <span className="text-sm font-black text-indigo-400">
+                  {step.number}
+                </span>
 
-                  <h3 className="mt-5 text-2xl font-bold">
-                    {title}
-                  </h3>
+                <h3 className="mt-5 text-2xl font-bold">
+                  {step.title}
+                </h3>
 
-                  <p className="mt-3 leading-7 text-slate-400">
-                    {description}
-                  </p>
-                </div>
-              )
-            )}
+                <p className="mt-3 leading-7 text-slate-400">
+                  {step.description}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RESPONSIBLE USE */}
+
+      <section className="px-5 py-24">
+        <div className="mx-auto max-w-5xl">
+          <div className="rounded-3xl border border-indigo-400/20 bg-indigo-500/5 p-8 md:p-10">
+            <p className="text-sm font-bold uppercase tracking-widest text-indigo-400">
+              Responsible Use
+            </p>
+
+            <h2 className="mt-3 text-3xl font-black">
+              Use TumraniVid responsibly
+            </h2>
+
+            <div className="mt-6 space-y-4 leading-7 text-slate-400">
+              <p>
+                TumraniVid is provided as a utility for
+                processing publicly accessible content.
+                The availability of a URL does not change
+                the ownership or copyright status of that
+                content.
+              </p>
+
+              <p>
+                Before downloading or saving a video, make
+                sure that you own the content, have
+                permission from the copyright holder, or
+                otherwise have a lawful right to use it.
+              </p>
+
+              <p>
+                Do not use the service to access private
+                accounts, bypass access restrictions,
+                circumvent DRM, or process content that
+                you are not authorized to use.
+              </p>
+
+              <p>
+                Platform names and trademarks belong to
+                their respective owners. TumraniVid is an
+                independent web utility and is not presented
+                as an official service of TikTok, Instagram,
+                Facebook, or YouTube.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* FAQ */}
+
       <section
         id="faq"
         className="border-t border-white/10 bg-white/[0.02] px-5 py-24"
@@ -742,80 +900,181 @@ export default function Home() {
           </h2>
 
           <div className="mt-10 space-y-5">
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="font-bold">
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
+                What is TumraniVid?
+              </h3>
+
+              <p className="mt-3 leading-7 text-slate-400">
+                TumraniVid is a web-based utility that
+                analyzes supported public video URLs and
+                displays available media information or
+                download options when supported.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
                 Which platforms are supported?
               </h3>
 
               <p className="mt-3 leading-7 text-slate-400">
-                TumraniVid currently recognizes
-                TikTok, Instagram, Facebook and
-                YouTube URLs.
+                The service currently recognizes TikTok,
+                Instagram, Facebook, and YouTube URLs.
+                Actual media availability depends on the
+                source URL and provider.
               </p>
-            </div>
+            </article>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="font-bold">
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
                 Can I process private videos?
               </h3>
 
               <p className="mt-3 leading-7 text-slate-400">
-                No. Private, restricted or
-                DRM-protected content is not supported.
+                No. TumraniVid is intended for publicly
+                accessible and authorized content. Private,
+                restricted, DRM-protected, or inaccessible
+                content is not supported.
               </p>
-            </div>
+            </article>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <h3 className="font-bold">
-                Is the video downloaded directly?
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
+                Why does a supported URL sometimes fail?
               </h3>
 
               <p className="mt-3 leading-7 text-slate-400">
-                TumraniVid uses an authorized media
-                provider to retrieve available public
-                content.
+                A platform can change its URL structure,
+                access requirements, media availability,
+                or restrictions. The media provider may
+                also be unable to retrieve a particular
+                piece of content.
               </p>
-            </div>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
+                Does processing a URL guarantee a download?
+              </h3>
+
+              <p className="mt-3 leading-7 text-slate-400">
+                No. URL recognition and media availability
+                are separate. A URL may be recognized while
+                the provider does not return a downloadable
+                media file.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
+                Is TumraniVid affiliated with social
+                platforms?
+              </h3>
+
+              <p className="mt-3 leading-7 text-slate-400">
+                No. TumraniVid is an independent web
+                utility and is not affiliated with or
+                endorsed by TikTok, Instagram, Facebook,
+                or YouTube.
+              </p>
+            </article>
+
+            <article className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-lg font-bold">
+                What content should I download?
+              </h3>
+
+              <p className="mt-3 leading-7 text-slate-400">
+                Only process content that you own or have
+                permission to use. Users are responsible
+                for complying with applicable copyright,
+                platform, and other laws.
+              </p>
+            </article>
           </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-white/10 px-5 py-10">
-        <div className="mx-auto max-w-6xl text-center">
-          <div className="text-xl font-black">
-            Tumrani
-            <span className="text-indigo-400">
-              Vid
-            </span>
+      {/* FOOTER */}
+
+      <footer className="border-t border-white/10 px-5 py-12">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid gap-10 md:grid-cols-3">
+            <div>
+              <div className="text-xl font-black">
+                Tumrani
+                <span className="text-indigo-400">
+                  Vid
+                </span>
+              </div>
+
+              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-500">
+                A simple web utility for processing
+                supported public social video URLs.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-white">
+                Information
+              </h3>
+
+              <div className="mt-4 flex flex-col gap-3 text-sm text-slate-500">
+                <a
+                  href="/about"
+                  className="transition hover:text-white"
+                >
+                  About
+                </a>
+
+                <a
+                  href="/contact"
+                  className="transition hover:text-white"
+                >
+                  Contact
+                </a>
+
+                <a
+                  href="/privacy"
+                  className="transition hover:text-white"
+                >
+                  Privacy Policy
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-bold text-white">
+                Legal
+              </h3>
+
+              <div className="mt-4 flex flex-col gap-3 text-sm text-slate-500">
+                <a
+                  href="/terms"
+                  className="transition hover:text-white"
+                >
+                  Terms of Use
+                </a>
+
+                <a
+                  href="/disclaimer"
+                  className="transition hover:text-white"
+                >
+                  Disclaimer
+                </a>
+              </div>
+            </div>
           </div>
 
-          <p className="mt-3 text-sm text-slate-500">
-            Fast and simple social video utility.
-          </p>
-
-          <div className="mt-5 flex justify-center gap-5 text-sm text-slate-500">
-            <a
-              href="/privacy"
-              className="hover:text-white"
-            >
-              Privacy
-            </a>
-
-            <a
-              href="/terms"
-              className="hover:text-white"
-            >
-              Terms
-            </a>
-          </div>
-
-          <p className="mt-6 text-xs text-slate-600">
-            © 2026 TumraniVid. Use the service only
+          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs leading-6 text-slate-600">
+            © {new Date().getFullYear()} TumraniVid.
+            All rights reserved. Use the service only
             for content you are authorized to process.
-          </p>
+          </div>
         </div>
       </footer>
     </main>
   );
 }
+
